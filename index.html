@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шиномонтаж — макет лендинга</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  КАК ПЕРЕНОСИТЬ В ELEMENTOR
+  1. Каждая <section> = Container (Full Width), внутри вложенный Container 1200px (Boxed).
+  2. Заголовки (Oswald) = виджет Heading, остальной текст (Inter) = Text Editor.
+     Шрифты и цвета из :root занесите в Site Settings → Global Fonts / Global Colors.
+  3. Таблица цен = виджет Price Table / Price List или виджет HTML с этим блоком.
+  4. Вопросы-ответы (FAQ) = виджет Toggle или Accordion.
+  5. Форма: виджет HTML с кодом из предыдущего сообщения (обработчик PHP тот же)
+     или виджет Form в Elementor Pro.
+-->
+
+<style>
+:root{
+  --yellow:#FFC400;       /* основной акцент */
+  --yellow-dark:#e6af00;
+  --black:#17171a;        /* тёмные блоки и текст */
+  --gray:#f4f4f1;         /* светлый фон секций */
+  --text:#2a2a2e;
+  --muted:#6d6d75;
+  --line:#e3e3de;
+  --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,.num{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px;}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+section{padding:90px 0;}
+.gray{background:var(--gray);}
+.dark{background:var(--black);color:#fff;}
+
+h2{font-size:40px;font-weight:700;line-height:1.15;margin-bottom:12px;}
+h2 em{font-style:normal;background:var(--yellow);color:var(--black);padding:0 10px;}
+.lead{color:var(--muted);max-width:560px;}
+.dark .lead{color:#b9b9c0;}
+.head{margin-bottom:46px;}
+
+.btn{
+  display:inline-block;border:0;cursor:pointer;
+  background:var(--yellow);color:var(--black);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;
+  text-transform:uppercase;letter-spacing:.8px;
+  padding:16px 34px;border-radius:var(--radius);transition:.2s;
+}
+.btn:hover{background:var(--yellow-dark);transform:translateY(-2px);}
+.btn--dark{background:var(--black);color:#fff;}
+.btn--dark:hover{background:#000;}
+
+/* ---------- 1. ВЕРХНЯЯ ПОЛОСА + ШАПКА ---------- */
+/* Elementor: Container (Row) с тёмным фоном, потом Container шапки */
+.topbar{background:var(--black);color:#cfcfd4;font-size:13px;}
+.topbar .wrap{display:flex;justify-content:space-between;padding-top:9px;padding-bottom:9px;flex-wrap:wrap;gap:6px;}
+.topbar b{color:var(--yellow);}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;}
+.logo{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;}
+.logo span{background:var(--yellow);padding:0 8px;margin-left:4px;}
+.nav{display:flex;gap:32px;font-weight:500;font-size:15px;}
+.nav a:hover{color:var(--yellow-dark);}
+.header .btn{padding:12px 24px;font-size:15px;}
+
+/* ---------- 2. ГЛАВНЫЙ ЭКРАН ---------- */
+/* Elementor: Container (Row): слева Heading+Text+Button, справа вложенная карточка с формой быстрой записи */
+.hero{
+  padding:80px 0 90px;
+  background:
+    linear-gradient(135deg,#fff 55%,#fff4c4 55%);
+}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;}
+.hero h1{font-size:62px;line-height:1.05;font-weight:700;margin-bottom:22px;}
+.hero h1 em{font-style:normal;background:var(--yellow);padding:0 10px;}
+.hero p{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:32px;}
+.hero__badges{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap;}
+.badge{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.badge::before{content:"";width:10px;height:10px;background:var(--yellow);border-radius:50%;}
+.quick{
+  background:var(--black);color:#fff;border-radius:10px;padding:34px;
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+.quick h3{font-size:26px;margin-bottom:18px;}
+.quick p{font-size:14px;color:#b9b9c0;margin-bottom:20px;}
+.quick select,.quick input{
+  width:100%;margin-bottom:12px;padding:14px 16px;border:0;border-radius:var(--radius);
+  font-family:inherit;font-size:15px;background:#fff;color:#222;outline:none;
+}
+.quick .btn{width:100%;}
+
+/* ---------- 3. УСЛУГИ (горизонтальные плитки с номерами) ---------- */
+/* Elementor: 4 Container в строку, номер = Heading */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);}
+.tile{padding:34px 28px;border-right:1px solid var(--line);transition:.25s;background:#fff;}
+.tile:last-child{border-right:0;}
+.tile:hover{background:var(--yellow);}
+.num{font-size:44px;font-weight:700;color:var(--yellow-dark);line-height:1;margin-bottom:18px;transition:.25s;}
+.tile:hover .num{color:var(--black);}
+.tile h3{font-size:21px;margin-bottom:8px;}
+.tile p{font-size:14px;color:var(--muted);}
+.tile:hover p{color:var(--black);}
+
+/* ---------- 4. СЕЗОННАЯ АКЦИЯ ---------- */
+/* Elementor: Container с жёлтым фоном (Row), справа Button */
+.promo{background:var(--yellow);padding:50px 0;}
+.promo .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;}
+.promo h2{font-size:34px;margin:0 0 6px;}
+.promo p{max-width:620px;}
+
+/* ---------- 5. ЦЕНЫ ПО ДИАМЕТРУ ---------- */
+/* Elementor: виджет HTML или Price Table. 4 колонки по диаметру */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.price{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:30px 26px;text-align:center;transition:.25s;
+}
+.price:hover{border-color:var(--yellow);transform:translateY(-6px);}
+.price--top{border:2px solid var(--yellow);position:relative;}
+.price--top::before{
+  content:"Популярно";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--yellow);font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;
+}
+.price h3{font-size:26px;}
+.price small{color:var(--muted);font-size:13px;}
+.price .sum{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;margin:14px 0 4px;}
+.price .sum span{font-size:18px;font-weight:500;}
+.price ul{list-style:none;text-align:left;margin:20px 0 24px;font-size:14px;}
+.price li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;}
+.price li b{white-space:nowrap;}
+.note{margin-top:24px;font-size:13px;color:var(--muted);text-align:center;}
+
+/* ---------- 6. ХРАНЕНИЕ ШИН (тёмный блок) ---------- */
+/* Elementor: Container (Row) с тёмным фоном: слева текст и список, справа большая цифра */
+.dark .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center;}
+.checks{list-style:none;margin:26px 0 30px;}
+.checks li{padding:10px 0 10px 32px;position:relative;color:#dcdce0;}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--yellow);font-weight:700;}
+.bigprice{
+  border:2px solid var(--yellow);border-radius:10px;padding:44px 30px;text-align:center;
+}
+.bigprice small{color:#b9b9c0;}
+.bigprice .num{font-size:78px;color:var(--yellow);margin:8px 0;}
+.bigprice p{color:#dcdce0;}
+
+/* ---------- 7. ПОЧЕМУ МЫ ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.why{padding:30px;background:#fff;border-left:5px solid var(--yellow);}
+.why h3{font-size:20px;margin-bottom:8px;}
+.why p{font-size:14px;color:var(--muted);}
+
+/* ---------- 8. ВОПРОСЫ-ОТВЕТЫ ---------- */
+/* Elementor: виджет Accordion / Toggle */
+.faq{max-width:820px;margin:0 auto;}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0;}
+.faq summary{
+  cursor:pointer;font-weight:600;font-size:17px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";font-size:28px;color:var(--yellow-dark);line-height:1;}
+.faq details[open] summary::after{content:"–";}
+.faq details p{margin-top:12px;color:var(--muted);}
+
+/* ---------- 9. КОНТАКТЫ + ФОРМА ---------- */
+.dark .wrap.contacts{display:block;max-width:760px;text-align:center;}
+.contacts .lead{margin-left:auto;margin-right:auto;}
+.c-item{margin-bottom:22px;}
+.c-item small{display:block;color:#b9b9c0;font-size:13px;}
+.c-item b{font-size:20px;}
+.map{margin-top:24px;height:200px;border-radius:10px;background:#2a2a30;display:flex;align-items:center;justify-content:center;color:#b9b9c0;font-size:14px;}
+
+.rf{background:#fff;color:var(--text);border-radius:10px;padding:34px;}
+.rf *{box-sizing:border-box;}
+.rf h3{font-size:26px;margin-bottom:6px;}
+.rf__sub{font-size:14px;color:var(--muted);margin-bottom:20px;}
+.rf input,.rf select,.rf textarea{
+  width:100%;margin-bottom:12px;padding:14px 16px;border:2px solid var(--line);
+  border-radius:var(--radius);font-family:inherit;font-size:15px;outline:none;background:#fff;
+}
+.rf input:focus,.rf select:focus,.rf textarea:focus{border-color:var(--yellow);}
+.rf textarea{resize:vertical;min-height:80px;}
+.rf input.invalid{border-color:#e5484d;}
+.rf__trap{position:absolute!important;left:-9999px!important;opacity:0;height:0;width:0;}
+.rf .btn{width:100%;}
+.rf .btn:disabled{opacity:.6;cursor:wait;}
+.rf__status{margin-top:10px;font-size:14px;text-align:center;min-height:20px;}
+.rf__status.ok{color:#1f9d55;}
+.rf__status.err{color:#e5484d;}
+.rf small{display:block;margin-top:8px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---------- 10. ПОДВАЛ ---------- */
+.footer{background:#0e0e10;color:#8d8d95;font-size:13px;padding:26px 0;}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+/* ---------- АДАПТИВ ---------- */
+@media (max-width:1024px){
+  .hero .wrap,.dark .wrap,.contacts{grid-template-columns:1fr;gap:40px;}
+  .grid-4,.price-grid{grid-template-columns:1fr 1fr;}
+  .tile{border-bottom:1px solid var(--line);}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .hero h1{font-size:48px;}
+  .nav{display:none;}
+}
+@media (max-width:767px){
+  section{padding:60px 0;}
+  h2{font-size:30px;}
+  .hero{padding:50px 0 60px;background:#fff;}
+  .hero h1{font-size:38px;}
+  .grid-4,.price-grid,.grid-3{grid-template-columns:1fr;}
+  .tile{border-right:0;}
+  .promo h2{font-size:26px;}
+  .topbar .wrap{justify-content:center;text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========== 1. ВЕРХНЯЯ ПОЛОСА И ШАПКА ========== -->
+<div class="topbar">
+  <div class="wrap">
+    <span>г. Пугачёв, ул. Примерная, 1</span>
+    <span>Ежедневно <b>8:00–20:00</b> · без обеда и выходных</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a href="#top" class="logo">Шино<span>Мастер</span></a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#storage">Хранение</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="tel:+70000000000" class="btn">+7 (000) 000-00-00</a>
+  </div>
+</header>
+
+<!-- ========== 2. ГЛАВНЫЙ ЭКРАН ========== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Шиномонтаж <em>за 40 минут</em></h1>
+      <p>Переобуем ваш автомобиль быстро и аккуратно. Современное оборудование, балансировка в комплекте, гарантия на работы.</p>
+      <div class="hero__badges">
+        <div class="badge">Без очередей по записи</div>
+        <div class="badge">Гарантия на работы</div>
+        <div class="badge">Оплата картой</div>
+      </div>
+    </div>
+
+    <!-- Быстрая запись: в Elementor это вложенный контейнер с тёмным фоном -->
+    <div class="quick">
+      <h3>Узнать стоимость</h3>
+      <form onsubmit="event.preventDefault();document.getElementById('contacts').scrollIntoView();">
+        <select>
+          <option>Диаметр колёс</option>
+          <option>R13–R15</option>
+          <option>R16–R17</option>
+          <option>R18–R19</option>
+          <option>R20 и больше</option>
+        </select>
+        <input type="tel" placeholder="+7 900 000 00 00">
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. УСЛУГИ ========== -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Что мы <em>делаем</em></h2>
+      <p class="lead">Полный цикл обслуживания колёс в одном месте.</p>
+    </div>
+    <div class="grid-4">
+      <div class="tile"><div class="num">01</div><h3>Сезонная замена</h3><p>Снятие, установка и балансировка комплекта колёс.</p></div>
+      <div class="tile"><div class="num">02</div><h3>Балансировка</h3><p>Точная балансировка на современном стенде.</p></div>
+      <div class="tile"><div class="num">03</div><h3>Ремонт проколов</h3><p>Вулканизация и ремонт боковых порезов.</p></div>
+      <div class="tile"><div class="num">04</div><h3>Правка дисков</h3><p>Прокатка и правка литых и штампованных дисков.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. ЦЕНЫ ========== -->
+<section class="gray" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <h2>Цены <em>по диаметру</em></h2>
+      <p class="lead">Стоимость за комплект из 4 колёс. Подставьте свои цены.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>R13–R15</h3><small>Легковые авто</small>
+        <div class="sum">1 600<span> ₽</span></div>
+        <ul>
+          <li>Снятие и установка<b>входит</b></li>
+          <li>Балансировка<b>входит</b></li>
+          <li>Ремонт прокола<b>300 ₽</b></li>
+        </ul>
+        <a href="#contacts" class="btn btn--dark">Записаться</a>
+      </div>
+      <div class="price price--top">
+        <h3>R16–R17</h3><small>Седаны и кроссоверы</small>
+        <div class="sum">2 000<span> ₽</span></div>
+        <ul>
+          <li>Снятие и установка<b>входит</b></li>
+          <li>Балансировка<b>входит</b></li>
+          <li>Ремонт прокола<b>350 ₽</b></li>
+        </ul>
+        <a href="#contacts" class="btn">Записаться</a>
+      </div>
+      <div class="price">
+        <h3>R18–R19</h3><small>Кроссоверы и внедорожники</small>
+        <div class="sum">2 600<span> ₽</span></div>
+        <ul>
+          <li>Снятие и установка<b>входит</b></li>
+          <li>Балансировка<b>входит</b></li>
+          <li>Ремонт прокола<b>400 ₽</b></li>
+        </ul>
+        <a href="#contacts" class="btn btn--dark">Записаться</a>
+      </div>
+      <div class="price">
+        <h3>R20+</h3><small>Большие внедорожники</small>
+        <div class="sum">3 400<span> ₽</span></div>
+        <ul>
+          <li>Снятие и установка<b>входит</b></li>
+          <li>Балансировка<b>входит</b></li>
+          <li>Ремонт прокола<b>500 ₽</b></li>
+        </ul>
+        <a href="#contacts" class="btn btn--dark">Записаться</a>
+      </div>
+    </div>
+    <p class="note">Для низкопрофильной резины и run-flat цена может отличаться, уточняйте при записи.</p>
+  </div>
+</section>
+
+<!-- ========== 6. ХРАНЕНИЕ ШИН ========== -->
+<section class="dark" id="storage">
+  <div class="wrap">
+    <div>
+      <h2>Хранение <em>шин</em></h2>
+      <p class="lead">Сдайте сезонный комплект на хранение и не возите колёса в гараж или на балкон.</p>
+      <ul class="checks">
+        <li>Сухое отапливаемое помещение</li>
+        <li>Каждый комплект подписан и описан</li>
+        <li>Хранение с дисками и без дисков</li>
+        <li>Скидка на шиномонтаж для тех, кто хранит у нас</li>
+      </ul>
+      <a href="#contacts" class="btn">Узнать подробнее</a>
+    </div>
+    <div class="bigprice">
+      <small>Хранение комплекта</small>
+      <div class="num">от 500 ₽</div>
+      <p>в месяц</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. ПОЧЕМУ МЫ ========== -->
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Почему <em>мы</em></h2></div>
+    <div class="grid-3">
+      <div class="why"><h3>Быстро</h3><p>Полная замена комплекта занимает около 40 минут.</p></div>
+      <div class="why"><h3>Аккуратно</h3><p>Используем защиту дисков и работаем без ударов и царапин.</p></div>
+      <div class="why"><h3>Прозрачно</h3><p>Цена называется до начала работ и не меняется после.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. ВОПРОСЫ-ОТВЕТЫ ========== -->
+<section class="gray" id="faq">
+  <div class="wrap">
+    <div class="head" style="text-align:center;"><h2>Частые <em>вопросы</em></h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Нужна ли запись заранее?</summary>
+        <p>Можно приехать без записи, но по записи вас обслужат без очереди, особенно в сезон замены шин.</p>
+      </details>
+      <details>
+        <summary>Сколько времени занимает замена комплекта?</summary>
+        <p>Обычно 30–40 минут для легкового автомобиля. Точное время зависит от диаметра и состояния дисков.</p>
+      </details>
+      <details>
+        <summary>Входит ли балансировка в стоимость?</summary>
+        <p>Да, в цену комплекта включены снятие, установка и балансировка.</p>
+      </details>
+      <details>
+        <summary>Можно ли оплатить картой?</summary>
+        <p>Да, принимаем наличные и банковские карты.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. КОНТАКТЫ И ФОРМА ========== -->
+<section class="dark" id="contacts">
+  <div class="wrap contacts">
+    <div>
+      <h2>Как <em>нас найти</em></h2>
+      <p class="lead" style="margin-bottom:30px;">Приезжайте или запишитесь заранее.</p>
+      <div class="c-item"><small>Адрес</small><b>г. Пугачёв, ул. Примерная, 1</b></div>
+      <div class="c-item"><small>Телефон</small><b><a href="tel:+70000000000">+7 (000) 000-00-00</a></b></div>
+      <div class="c-item"><small>График работы</small><b>Ежедневно 8:00–20:00</b></div>
+      <div class="map">Здесь карта (Google Maps / Яндекс.Карты)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10. ПОДВАЛ ========== -->
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 ШиноМастер. Все права защищены</span>
+    <span>г. Пугачёв</span>
+  </div>
+</footer>
+
+</body>
+</html>
